@@ -1,0 +1,41 @@
+posting:
+  daily_video_count: 1   # videos rendered+posted per workflow run
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  scene_padding_sec: 0.5      # silence after each scene's last line
+  max_total_seconds: 75       # keep Reels short for retention
+
+llm:
+  base_url: "https://api.groq.com/openai/v1/chat/completions"
+  model: "llama-3.3-70b-versatile"
+
+whisper:
+  base_url: "https://api.groq.com/openai/v1/audio/transcriptions"
+  model: "whisper-large-v3-turbo"
+
+image:
+  base_url: "https://image.pollinations.ai/prompt"
+  model: "flux"
+  style_suffix: "cinematic soft lighting, warm color grade, semi-realistic illustrated style, 9:16 vertical composition, highly detailed, consistent art style"
+
+voice:
+  narrator_voice: "alloy"
+  character_voice_pool: ["nova", "shimmer", "echo", "onyx", "fable", "coral"]
+
+music:
+  library_dir: "assets/music"
+  default_track: "romantic_piano.mp3"
+  mood_map:
+    romantic: "romantic_piano.mp3"
+    tense: "tense_strings.mp3"
+    heartbreak: "sad_piano.mp3"
+    funny: "playful_ukulele.mp3"
+    hopeful: "uplifting_acoustic.mp3"
+  music_volume_db: -18   # how far music sits under voice
+  duck_amount_db: -12    # additional ducking while someone is speaking
+
+character_bible_path: "data/character_bible.json"
+episode_log_path: "data/episode_log.json"
